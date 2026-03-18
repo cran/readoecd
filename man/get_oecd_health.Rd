@@ -39,8 +39,16 @@ current prices.
 }
 \examples{
 \donttest{
-health <- get_oecd_health(c("AUS", "GBR", "USA"), start_year = 2000)
-head(health)
+op <- options(readoecd.cache_dir = tempdir())
+health <- try(get_oecd_health(c("AUS", "GBR", "USA"), start_year = 2000))
+if (!inherits(health, "try-error")) head(health)
+options(op)
 }
 
 }
+\seealso{
+Other social indicators: 
+\code{\link{get_oecd_education}()},
+\code{\link{get_oecd_inequality}()}
+}
+\concept{social indicators}

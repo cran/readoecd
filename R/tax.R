@@ -64,10 +64,13 @@ parse_tax <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' tax <- get_oecd_tax(c("AUS", "GBR", "USA"), start_year = 2000)
-#' head(tax)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' tax <- try(get_oecd_tax(c("AUS", "GBR", "USA"), start_year = 2000))
+#' if (!inherits(tax, "try-error")) head(tax)
+#' options(op)
 #' }
 #'
+#' @family fiscal
 #' @export
 get_oecd_tax <- function(countries = "all", start_year = 1990,
                          refresh = FALSE) {

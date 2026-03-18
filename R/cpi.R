@@ -58,10 +58,13 @@ parse_cpi <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' cpi <- get_oecd_cpi(c("AUS", "GBR", "USA"), start_year = 2000)
-#' head(cpi)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' cpi <- try(get_oecd_cpi(c("AUS", "GBR", "USA"), start_year = 2000))
+#' if (!inherits(cpi, "try-error")) head(cpi)
+#' options(op)
 #' }
 #'
+#' @family economic indicators
 #' @export
 get_oecd_cpi <- function(countries = "all", start_year = 1990,
                          refresh = FALSE) {

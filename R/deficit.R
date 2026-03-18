@@ -64,10 +64,13 @@ parse_deficit <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' deficit <- get_oecd_deficit(c("AUS", "GBR", "USA"), start_year = 2000)
-#' head(deficit)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' deficit <- try(get_oecd_deficit(c("AUS", "GBR", "USA"), start_year = 2000))
+#' if (!inherits(deficit, "try-error")) head(deficit)
+#' options(op)
 #' }
 #'
+#' @family fiscal
 #' @export
 get_oecd_deficit <- function(countries = "all", start_year = 1990,
                              refresh = FALSE) {

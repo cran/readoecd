@@ -33,8 +33,15 @@ countries from the OECD Revenue Statistics Comparator database.
 }
 \examples{
 \donttest{
-tax <- get_oecd_tax(c("AUS", "GBR", "USA"), start_year = 2000)
-head(tax)
+op <- options(readoecd.cache_dir = tempdir())
+tax <- try(get_oecd_tax(c("AUS", "GBR", "USA"), start_year = 2000))
+if (!inherits(tax, "try-error")) head(tax)
+options(op)
 }
 
 }
+\seealso{
+Other fiscal: 
+\code{\link{get_oecd_deficit}()}
+}
+\concept{fiscal}

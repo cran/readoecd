@@ -83,10 +83,13 @@ parse_trade <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' trade <- get_oecd_current_account(c("AUS", "DEU", "USA"), start_year = 2000)
-#' head(trade)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' trade <- try(get_oecd_current_account(c("AUS", "DEU", "USA"), start_year = 2000))
+#' if (!inherits(trade, "try-error")) head(trade)
+#' options(op)
 #' }
 #'
+#' @family productivity and trade
 #' @export
 get_oecd_current_account <- function(countries = "all", start_year = 1990,
                            refresh = FALSE) {

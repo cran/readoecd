@@ -39,8 +39,16 @@ expressed as a percentage of GDP.
 }
 \examples{
 \donttest{
-edu <- get_oecd_education(c("AUS", "GBR", "USA"), start_year = 2000)
-head(edu)
+op <- options(readoecd.cache_dir = tempdir())
+edu <- try(get_oecd_education(c("AUS", "GBR", "USA"), start_year = 2000))
+if (!inherits(edu, "try-error")) head(edu)
+options(op)
 }
 
 }
+\seealso{
+Other social indicators: 
+\code{\link{get_oecd_health}()},
+\code{\link{get_oecd_inequality}()}
+}
+\concept{social indicators}

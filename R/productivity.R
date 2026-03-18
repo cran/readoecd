@@ -96,10 +96,13 @@ parse_productivity <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' prod <- get_oecd_productivity(c("AUS", "GBR", "USA"), start_year = 2000)
-#' head(prod)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' prod <- try(get_oecd_productivity(c("AUS", "GBR", "USA"), start_year = 2000))
+#' if (!inherits(prod, "try-error")) head(prod)
+#' options(op)
 #' }
 #'
+#' @family productivity and trade
 #' @export
 get_oecd_productivity <- function(countries = "all", start_year = 1990,
                                   refresh = FALSE) {

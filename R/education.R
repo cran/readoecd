@@ -70,10 +70,13 @@ parse_education <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' edu <- get_oecd_education(c("AUS", "GBR", "USA"), start_year = 2000)
-#' head(edu)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' edu <- try(get_oecd_education(c("AUS", "GBR", "USA"), start_year = 2000))
+#' if (!inherits(edu, "try-error")) head(edu)
+#' options(op)
 #' }
 #'
+#' @family social indicators
 #' @export
 get_oecd_education <- function(countries = "all", start_year = 1990,
                                refresh = FALSE) {

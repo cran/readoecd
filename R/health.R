@@ -70,10 +70,13 @@ parse_health <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' health <- get_oecd_health(c("AUS", "GBR", "USA"), start_year = 2000)
-#' head(health)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' health <- try(get_oecd_health(c("AUS", "GBR", "USA"), start_year = 2000))
+#' if (!inherits(health, "try-error")) head(health)
+#' options(op)
 #' }
 #'
+#' @family social indicators
 #' @export
 get_oecd_health <- function(countries = "all", start_year = 1990,
                             refresh = FALSE) {

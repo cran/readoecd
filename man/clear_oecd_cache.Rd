@@ -16,7 +16,15 @@ from the OECD API.
 }
 \examples{
 \donttest{
+op <- options(readoecd.cache_dir = tempdir())
 clear_oecd_cache()
+options(op)
 }
 
 }
+\seealso{
+Other utilities: 
+\code{\link{check_oecd_api}()},
+\code{\link{list_oecd_countries}()}
+}
+\concept{utilities}

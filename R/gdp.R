@@ -83,13 +83,18 @@ parse_gdp <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' gdp <- get_oecd_gdp(c("AUS", "GBR", "USA"), start_year = 2010)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' gdp <- try(get_oecd_gdp(c("AUS", "GBR", "USA"), start_year = 2010))
 #'
-#' # Largest OECD economies
-#' latest <- gdp[gdp$year == max(gdp$year), ]
-#' head(latest[order(-latest$value), c("country_name", "value")], 10)
+#' if (!inherits(gdp, "try-error")) {
+#'   # Largest OECD economies
+#'   latest <- gdp[gdp$year == max(gdp$year), ]
+#'   head(latest[order(-latest$value), c("country_name", "value")], 10)
+#' }
+#' options(op)
 #' }
 #'
+#' @family economic indicators
 #' @export
 get_oecd_gdp <- function(countries = "all", start_year = 1990,
                           refresh = FALSE) {

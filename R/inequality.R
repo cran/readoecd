@@ -89,10 +89,13 @@ parse_inequality <- function(df) {
 #'
 #' @examples
 #' \donttest{
-#' gini <- get_oecd_inequality(c("AUS", "GBR", "USA", "DNK"), start_year = 2000)
-#' head(gini)
+#' op <- options(readoecd.cache_dir = tempdir())
+#' gini <- try(get_oecd_inequality(c("AUS", "GBR", "USA", "DNK"), start_year = 2000))
+#' if (!inherits(gini, "try-error")) head(gini)
+#' options(op)
 #' }
 #'
+#' @family social indicators
 #' @export
 get_oecd_inequality <- function(countries = "all", start_year = 1990,
                                 refresh = FALSE) {

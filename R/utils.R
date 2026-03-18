@@ -4,7 +4,7 @@ OECD_API_BASE <- "https://sdmx.oecd.org/public/rest/data"
 
 # Cache directory (base R, no rappdirs)
 oecd_cache_dir <- function() {
-  tools::R_user_dir("readoecd", "cache")
+  getOption("readoecd.cache_dir", default = tools::R_user_dir("readoecd", "cache"))
 }
 
 # Build cache file path from dataset + countries + start_year
@@ -130,6 +130,7 @@ build_filter <- function(template, countries) {
 #' @examples
 #' list_oecd_countries()
 #'
+#' @family utilities
 #' @export
 list_oecd_countries <- function() {
   data.frame(
@@ -181,6 +182,7 @@ validate_countries <- function(countries) {
 #' check_oecd_api()
 #' }
 #'
+#' @family utilities
 #' @export
 check_oecd_api <- function() {
   url <- paste0(
@@ -210,9 +212,12 @@ check_oecd_api <- function() {
 #'
 #' @examples
 #' \donttest{
+#' op <- options(readoecd.cache_dir = tempdir())
 #' clear_oecd_cache()
+#' options(op)
 #' }
 #'
+#' @family utilities
 #' @export
 clear_oecd_cache <- function() {
   d <- oecd_cache_dir()
